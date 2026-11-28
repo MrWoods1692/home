@@ -349,6 +349,7 @@ export const PROJECTS = [
   },
   {
     name: "桂林中学新媒体",
+    nameEn: "Guilin Middle School New Media",
     desc: "团委学生会新媒体运营部、时光驿客与 Life 摄影社团的公开站点，提供校园媒体库、图床与在线工具。",
     github: "https://github.com/idoknow/xmt",
     site: "https://xmt.idoknow.top",
