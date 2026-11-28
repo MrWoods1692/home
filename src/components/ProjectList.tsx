@@ -44,7 +44,10 @@ export function ProjectList() {
       "QQ Repo Guardian": "qq_repo_guardian",
       "CSL": "csl",
       "RA Study": "ra_study",
-      "LangBot Plugins": "langbot_plugins"
+      "LangBot Plugins": "langbot_plugins",
+      "桂林中学新媒体": "xmt",
+      "gzspay": "gzspay",
+      "网上桂林": "guilinol"
     };
     const key = keyMap[name];
     return projectItems[key] || fallback;

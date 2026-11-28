@@ -26,7 +26,7 @@ const translations: Record<Language, Translation> = {
       tech_title: '技术栈焦点',
       tech_desc: '追求高性能与简洁代码的完美结合，从底层到前端全链路覆盖。',
       future_title: '未来计划',
-      future_content: '参与Github开源项目开发。',
+      future_content: '开发网上桂林，用真实地理布局还原一个可自由漫游的 3D 桂林城。',
       future_progress: '技术学习进度',
       cta_title: '想一起聊聊技术吗？',
       cta_desc: '无论是开源项目合作、技术选型探讨，还是仅仅想打个招呼，或者闲聊，我都非常欢迎。',
@@ -129,7 +129,10 @@ const translations: Record<Language, Translation> = {
         ra_study: '学生成长系统。',
         langbot_plugins: 'LangBot 的一些插件。',
         qq_repo_guardian: '一个 QQ 机器人，可自动通知 GitHub 仓库的变化，可配置多个仓库，并将通知发送到指定群聊或私聊，同时支持群内答疑解惑和管理员指令。',
-        twenty58: '258 班级纪念网站。'
+        twenty58: '258 班级纪念网站。',
+        xmt: '团委学生会新媒体运营部、时光驿客与 Life 摄影社团的公开站点，提供校园媒体库、图床与在线工具。',
+        gzspay: '面向校园场景的收付款网页应用：扫码付款、转账与对账，配套账号、订单、商家与系统配置管理后台。',
+        guilinol: '真实地理布局的桂林第三人称 3D 城市漫游，基于 three.js 与 256m 分块流式加载，桌面和手机都能玩。'
       }
     },
     blog: {
@@ -258,7 +261,7 @@ const translations: Record<Language, Translation> = {
       tech_title: 'Tech Stack Focus',
       tech_desc: 'Pursuing the perfect blend of performance and clean code, covering from low-level to frontend.',
       future_title: 'Future Plans',
-      future_content: 'Improve the Campux ecosystem.',
+      future_content: 'Build Guilin Online — a freely explorable 3D Guilin city based on real-world geography.',
       future_progress: 'Ecosystem Build Progress',
       cta_title: 'Want to talk tech?',
       cta_desc: 'Whether it\'s open-source collaboration, tech stack discussion, or just saying hi, I\'m always welcome.',
@@ -367,7 +370,10 @@ const translations: Record<Language, Translation> = {
         ra_study: 'Student growth system.',
         langbot_plugins: 'A collection of plugins for LangBot.',
         qq_repo_guardian: 'A QQ bot that auto-notifies GitHub repository changes, supports multiple repos, sends alerts to specified groups or DMs, answers questions in-group, and handles admin commands.',
-        twenty58: '258 class memorial website.'
+        twenty58: '258 class memorial website.',
+        xmt: 'Public site of the Youth League Student Union new media department, Time Courier, and Life Photography Club, with a campus media library, image host, and online tools.',
+        gzspay: 'A web app for campus payments: scan-to-pay, transfers, and reconciliation, with an admin panel for accounts, orders, merchants, and system settings.',
+        guilinol: 'A third-person 3D walk through Guilin with real-world geography, built on three.js with 256m chunked streaming, playable on desktop and mobile.'
       }
     },
     blog: {
