@@ -20,7 +20,7 @@ const accentColors = [
 ];
 
 export function ProjectList() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const projectItems: any = t('projects.items');
 
   const getProjectDesc = (name: string, fallback: string) => {
@@ -68,7 +68,7 @@ export function ProjectList() {
               {/* 标题行 */}
               <div className="flex items-start justify-between gap-3">
                 <h3 className="text-2xl font-bold tracking-tight group-hover:translate-x-1 transition-transform duration-300">
-                  {project.name}
+                  {language === 'en' && project.nameEn ? project.nameEn : project.name}
                 </h3>
                 <div className={`shrink-0 w-9 h-9 rounded-full flex items-center justify-center ${color.icon} opacity-0 group-hover:opacity-100 transition-all duration-300 rotate-0 group-hover:rotate-12`}>
                   <Sparkles size={16} />

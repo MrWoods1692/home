@@ -358,10 +358,12 @@ export const PROJECTS = [
     name: "gzspay",
     desc: "面向校园场景的收付款网页应用：扫码付款、转账与对账，配套账号、订单、商家与系统配置管理后台。",
     github: "https://github.com/idoknow/gzspay",
+    site: "https://p.idoknow.top",
     tags: ["TypeScript", "React", "Express", "SQLite", "OAuth 2.0"]
   },
   {
     name: "网上桂林",
+    nameEn: "Guilin Online",
     desc: "真实地理布局的桂林第三人称 3D 城市漫游，基于 three.js 与 256m 分块流式加载，桌面和手机都能玩。",
     github: "https://github.com/idoknow/guilinol",
     site: "https://glol.rcpd.cc",
