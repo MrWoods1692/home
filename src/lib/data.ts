@@ -217,6 +217,14 @@ export const MUSIC_LIST: MusicItem[] = [
 
 export const PROJECTS = [
   {
+    name: "网上桂林",
+    nameEn: "Guilin Online",
+    desc: "真实地理布局的桂林第三人称 3D 城市漫游，基于 three.js 与 256m 分块流式加载，桌面和手机都能玩。",
+    github: "https://github.com/idoknow/guilinol",
+    site: "https://glol.rcpd.cc",
+    tags: ["three.js", "WebGL2", "3D", "TypeScript", "Cloudflare"]
+  },
+  {
     name: "Mosoo",
     desc: "Open-source, Cloudflare-native agent runtime for Codex, Claude Agent SDK, and OpenCode—with API endpoints, isolated sandboxes, and inspectable runs.",
     github: "https://github.com/langgenius/mosoo",
@@ -361,14 +369,6 @@ export const PROJECTS = [
     github: "https://github.com/idoknow/gzspay",
     site: "https://p.idoknow.top",
     tags: ["TypeScript", "React", "Express", "SQLite", "OAuth 2.0"]
-  },
-  {
-    name: "网上桂林",
-    nameEn: "Guilin Online",
-    desc: "真实地理布局的桂林第三人称 3D 城市漫游，基于 three.js 与 256m 分块流式加载，桌面和手机都能玩。",
-    github: "https://github.com/idoknow/guilinol",
-    site: "https://glol.rcpd.cc",
-    tags: ["three.js", "WebGL2", "3D", "TypeScript", "Cloudflare"]
   }
 ];
 
