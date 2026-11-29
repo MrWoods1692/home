@@ -151,7 +151,7 @@ export const SKILLS = [
   },
   {
     category: "AI 辅助",
-    items: ["Breezell", "Claude Code", "Google CLI", "Cline", "Codex", "GitHub Copilot", "Lingma", "Cursor"]
+    items: ["Breezell", "Claude Code", "Google CLI", "Cline", "Codex", "GitHub Copilot", "Lingma", "Cursor", "DeepSeek Harness", "Hermes", "WorkBuddy", "Multica"]
   }
 ];
 
