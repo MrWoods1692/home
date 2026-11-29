@@ -317,6 +317,7 @@ export const PROJECTS = [
   },
   {
     name: "在线C++IDE",
+    nameEn: "Online C++ IDE",
     desc: "基于 Web 的轻量级 C++ 编译与运行环境。",
     github: "https://github.com/MrWoods1692/cpp-online-ide",
     tags: ["Web", "C++", "IDE"]
