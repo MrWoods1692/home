@@ -27,7 +27,8 @@ const categoryIconMap: Record<string, any> = {
   "os": Monitor,
   "container": Database,
   "tools": Wrench,
-  "ai": Code2
+  "ai": Code2,
+  "team": Layers
 };
 
 export function SkillsSection() {
@@ -73,7 +74,8 @@ export function SkillsSection() {
       "操作系统": "os",
       "容器化": "container",
       "开发工具": "tools",
-      "AI 辅助": "ai"
+      "AI 辅助": "ai",
+      "团队协作": "team"
     };
     const key = map[cat] || "tools";
     return {

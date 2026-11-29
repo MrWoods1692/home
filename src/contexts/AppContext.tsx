@@ -104,6 +104,7 @@ const translations: Record<Language, Translation> = {
       container: '容器化',
       tools: '开发工具',
       ai: 'AI 辅助',
+      team: '团队协作',
     },
     projects: {
       title: '我的项目',
@@ -345,6 +346,7 @@ const translations: Record<Language, Translation> = {
       container: 'Containerization',
       tools: 'Dev Tools',
       ai: 'AI Assistants',
+      team: 'Team Collaboration',
     },
     projects: {
       title: 'My Projects',
