@@ -151,6 +151,7 @@ const translations: Record<Language, Translation> = {
       expires: '到期时间',
       countdown: '距到期还有',
       expired: '已过期',
+      active: '运行中',
       desc: {
         home: '个人主页本站，展示我的信息与项目。',
         blog: '开源博客，不写代码也能写 blog。',
@@ -421,6 +422,7 @@ const translations: Record<Language, Translation> = {
       expires: 'Expires',
       countdown: 'Expires in',
       expired: 'Expired',
+      active: 'Active',
       desc: {
         home: 'This personal homepage, showcasing my info and projects.',
         blog: 'Open-source blog — write without writing code.',
