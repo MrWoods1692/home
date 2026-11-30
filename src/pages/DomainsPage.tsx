@@ -95,6 +95,18 @@ function getValidity(
   };
 }
 
+// 数字翻动单元：值变化时通过 key 重新挂载，触发翻牌动画
+function FlipNumber({ value, padded }: { value: number; padded: boolean }) {
+  const text = padded ? String(value).padStart(2, "0") : String(value);
+  return (
+    <span className="relative inline-block h-[1.1em] overflow-hidden align-bottom font-mono font-bold tabular-nums leading-none">
+      <span key={text} className="digit-flip inline-block">
+        {text}
+      </span>
+    </span>
+  );
+}
+
 export default function DomainsPage() {
   const { t, language } = useLanguage();
   const [now, setNow] = useState(() => Date.now());
@@ -212,10 +224,6 @@ export default function DomainsPage() {
                       rel="noopener noreferrer"
                       className={`group relative flex h-full flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-foreground/10 ${theme.hoverRing} hover:shadow-xl hover:shadow-foreground/5 transition-all duration-300 hover:-translate-y-1.5`}
                     >
-                      {/* 顶部渐变装饰条 */}
-                      <div
-                        className={`h-1 w-full bg-gradient-to-r ${theme.bar} opacity-70 group-hover:opacity-100 transition-opacity`}
-                      />
                       {/* 悬停光晕 */}
                       <div
                         className={`pointer-events-none absolute -top-12 -right-12 w-32 h-32 rounded-full ${theme.glow} blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
@@ -309,8 +317,8 @@ export default function DomainsPage() {
                                       key={i}
                                       className={`relative flex flex-col items-center justify-center rounded-xl py-2 ${theme.numBg} ring-1 ring-inset ring-foreground/5 overflow-hidden`}
                                     >
-                                      <span className="font-mono text-lg font-bold tabular-nums leading-none">
-                                        {i === 0 ? value : String(value).padStart(2, "0")}
+                                      <span className="text-lg leading-none">
+                                        <FlipNumber value={value} padded={i !== 0} />
                                       </span>
                                       <span className="mt-1 text-[10px] font-medium uppercase tracking-widest opacity-70">
                                         {timeUnits[i]}
