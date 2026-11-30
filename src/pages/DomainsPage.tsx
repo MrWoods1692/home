@@ -4,62 +4,55 @@ import { useLanguage } from "@/contexts/AppContext";
 import {
   Globe,
   Server,
-  ShieldCheck,
   ArrowUpRight,
   CalendarDays,
   CalendarClock,
-  Timer,
+  Hourglass,
 } from "lucide-react";
 
 // 每张卡片的主题色（按索引循环）
 const cardThemes = [
   {
     iconBg: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
-    dot: "bg-blue-500",
-    bar: "from-blue-500 to-cyan-400",
+    bar: "from-blue-500 via-cyan-400 to-blue-400",
     hoverRing: "hover:ring-blue-400/60",
     glow: "bg-blue-500/10",
-    chip: "bg-blue-500/10 text-blue-700 dark:text-blue-300",
+    numBg: "bg-blue-500/10 text-blue-700 dark:text-blue-300",
   },
   {
     iconBg: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-    dot: "bg-emerald-500",
-    bar: "from-emerald-500 to-teal-400",
+    bar: "from-emerald-500 via-teal-400 to-emerald-400",
     hoverRing: "hover:ring-emerald-400/60",
     glow: "bg-emerald-500/10",
-    chip: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    numBg: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
   },
   {
     iconBg: "bg-purple-500/10 text-purple-600 dark:text-purple-400",
-    dot: "bg-purple-500",
-    bar: "from-purple-500 to-fuchsia-400",
+    bar: "from-purple-500 via-fuchsia-400 to-purple-400",
     hoverRing: "hover:ring-purple-400/60",
     glow: "bg-purple-500/10",
-    chip: "bg-purple-500/10 text-purple-700 dark:text-purple-300",
+    numBg: "bg-purple-500/10 text-purple-700 dark:text-purple-300",
   },
   {
     iconBg: "bg-orange-500/10 text-orange-600 dark:text-orange-400",
-    dot: "bg-orange-500",
-    bar: "from-orange-500 to-amber-400",
+    bar: "from-orange-500 via-amber-400 to-orange-400",
     hoverRing: "hover:ring-orange-400/60",
     glow: "bg-orange-500/10",
-    chip: "bg-orange-500/10 text-orange-700 dark:text-orange-300",
+    numBg: "bg-orange-500/10 text-orange-700 dark:text-orange-300",
   },
   {
     iconBg: "bg-pink-500/10 text-pink-600 dark:text-pink-400",
-    dot: "bg-pink-500",
-    bar: "from-pink-500 to-rose-400",
+    bar: "from-pink-500 via-rose-400 to-pink-400",
     hoverRing: "hover:ring-pink-400/60",
     glow: "bg-pink-500/10",
-    chip: "bg-pink-500/10 text-pink-700 dark:text-pink-300",
+    numBg: "bg-pink-500/10 text-pink-700 dark:text-pink-300",
   },
   {
     iconBg: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400",
-    dot: "bg-cyan-500",
-    bar: "from-cyan-500 to-sky-400",
+    bar: "from-cyan-500 via-sky-400 to-cyan-400",
     hoverRing: "hover:ring-cyan-400/60",
     glow: "bg-cyan-500/10",
-    chip: "bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
+    numBg: "bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
   },
 ];
 
@@ -130,12 +123,15 @@ export default function DomainsPage() {
     DOMAINS.some((d) => d.group === g.id),
   ).length;
 
-  // 提取域名主体与前缀（如 blog.mrcwoods.com → 前缀 blog，主体 mrcwoods.com）
+  // 域名主体与前缀（如 blog.mrcwoods.com → 前缀 blog，主体 mrcwoods.com）
   const splitName = (name: string) => {
     const parts = name.split(".");
-    if (parts.length > 2) return { sub: parts.slice(0, -2).join("."), root: parts.slice(-2).join(".") };
+    if (parts.length > 2)
+      return { sub: parts.slice(0, -2).join("."), root: parts.slice(-2).join(".") };
     return { sub: "", root: name };
   };
+
+  const timeUnits = language === "en" ? ["D", "H", "M", "S"] : ["天", "时", "分", "秒"];
 
   return (
     <div className="min-h-screen pb-20 px-4 md:px-8 max-w-6xl mx-auto space-y-16 animate-in fade-in slide-in-from-bottom-10 duration-700">
@@ -162,7 +158,7 @@ export default function DomainsPage() {
 
       {/* 按根域分组展示 */}
       <div className="space-y-14">
-        {DOMAIN_GROUPS.map((group, gi) => {
+        {DOMAIN_GROUPS.map((group) => {
           const items = DOMAINS.filter((d) => d.group === group.id);
           if (items.length === 0) return null;
 
@@ -198,12 +194,15 @@ export default function DomainsPage() {
                     ? getValidity(domain.registeredAt, domain.expiresAt, now)
                     : null;
                   const remaining = validity ? 100 - validity.progress : 0;
-                  const barColor =
+                  const barGradient =
                     remaining > 40
-                      ? "bg-emerald-500"
+                      ? "from-emerald-500 to-green-400"
                       : remaining > 15
-                        ? "bg-amber-500"
-                        : "bg-red-500";
+                        ? "from-amber-500 to-orange-400"
+                        : "from-red-500 to-rose-400";
+                  const units = validity
+                    ? [validity.days, validity.hours, validity.minutes, validity.seconds]
+                    : [];
 
                   return (
                     <a
@@ -211,7 +210,7 @@ export default function DomainsPage() {
                       href={domain.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`group relative flex flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-foreground/10 ${theme.hoverRing} hover:shadow-xl hover:shadow-foreground/5 transition-all duration-300 hover:-translate-y-1.5`}
+                      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-foreground/10 ${theme.hoverRing} hover:shadow-xl hover:shadow-foreground/5 transition-all duration-300 hover:-translate-y-1.5`}
                     >
                       {/* 顶部渐变装饰条 */}
                       <div
@@ -222,7 +221,7 @@ export default function DomainsPage() {
                         className={`pointer-events-none absolute -top-12 -right-12 w-32 h-32 rounded-full ${theme.glow} blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
                       />
 
-                      <div className="relative flex flex-col gap-4 p-5 flex-1">
+                      <div className="relative flex flex-1 flex-col gap-4 p-5">
                         {/* 图标 + 状态 */}
                         <div className="flex items-start justify-between">
                           <div
@@ -254,56 +253,89 @@ export default function DomainsPage() {
                           </p>
                         </div>
 
-                        {/* 日期 + 进度条（仅有数据的域名显示） */}
-                        {hasDates && validity && (
-                          <div className="mt-auto space-y-3 pt-3 border-t border-foreground/10">
-                            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
+                        {/* ==== 注册 / 到期时间（信息卡片） ==== */}
+                        {hasDates && (
+                          <div className="grid grid-cols-2 gap-2">
+                            <div className="rounded-xl bg-muted/50 ring-1 ring-foreground/5 p-2.5 space-y-1.5">
+                              <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
+                                <CalendarDays size={13} className="shrink-0 opacity-70" />
+                                {t("domains.registered")}
+                              </div>
                               {domain.registeredAt && (
-                                <span className="flex items-center gap-1.5">
-                                  <CalendarDays size={13} className="shrink-0 opacity-60" />
-                                  {t("domains.registered")}：{formatDate(domain.registeredAt)}
-                                </span>
+                                <div className="font-mono text-sm font-semibold tabular-nums tracking-tight">
+                                  {formatDate(domain.registeredAt)}
+                                </div>
                               )}
+                            </div>
+                            <div className="rounded-xl bg-muted/50 ring-1 ring-foreground/5 p-2.5 space-y-1.5">
+                              <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
+                                <CalendarClock size={13} className="shrink-0 opacity-70" />
+                                {t("domains.expires")}
+                              </div>
                               {domain.expiresAt && (
-                                <span className="flex items-center gap-1.5">
-                                  <CalendarClock size={13} className="shrink-0 opacity-60" />
-                                  {t("domains.expires")}：{formatDate(domain.expiresAt)}
+                                <div className="font-mono text-sm font-semibold tabular-nums tracking-tight">
+                                  {formatDate(domain.expiresAt)}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        )}
+
+                        {/* ==== 倒计时（数字方块 + 进度条） ==== */}
+                        {validity && (
+                          <div className="mt-auto space-y-3 pt-3 border-t border-foreground/10">
+                            <div className="flex items-center justify-between">
+                              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground/80">
+                                <Hourglass size={13} className="shrink-0 opacity-70" />
+                                {t("domains.countdown")}
+                              </span>
+                              {!validity.expired && (
+                                <span className="text-[11px] font-medium text-muted-foreground">
+                                  {remaining.toFixed(1)}%
                                 </span>
                               )}
                             </div>
 
-                            <div className="space-y-1.5">
-                              <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
-                                <div
-                                  className={`h-full rounded-full transition-all duration-1000 ${barColor}`}
-                                  style={{ width: `${validity.progress}%` }}
-                                />
+                            {validity.expired ? (
+                              <div className="rounded-xl bg-red-500/10 px-3 py-2 text-center text-sm font-semibold text-red-600 dark:text-red-400">
+                                {t("domains.expired")}
                               </div>
-                              <div className="flex items-center justify-between gap-2 text-xs">
-                                <span className="flex items-center gap-1 text-muted-foreground">
-                                  <Timer size={12} className="shrink-0" />
-                                  {t("domains.countdown")}
-                                </span>
-                                {validity.expired ? (
-                                  <span className="font-medium text-red-600 dark:text-red-400">
-                                    {t("domains.expired")}
-                                  </span>
-                                ) : (
-                                  <span className="font-mono font-semibold tabular-nums">
-                                    {validity.days}{t("common.time.day")}{" "}
-                                    {String(validity.hours).padStart(2, "0")}{t("common.time.hour")}{" "}
-                                    {String(validity.minutes).padStart(2, "0")}{t("common.time.minute")}{" "}
-                                    {String(validity.seconds).padStart(2, "0")}{t("common.time.second")}
-                                  </span>
-                                )}
-                              </div>
-                            </div>
+                            ) : (
+                              <>
+                                {/* 数字时钟方块 */}
+                                <div className="grid grid-cols-4 gap-2">
+                                  {units.map((value, i) => (
+                                    <div
+                                      key={i}
+                                      className={`relative flex flex-col items-center justify-center rounded-xl py-2 ${theme.numBg} ring-1 ring-inset ring-foreground/5 overflow-hidden`}
+                                    >
+                                      <span className="font-mono text-lg font-bold tabular-nums leading-none">
+                                        {i === 0 ? value : String(value).padStart(2, "0")}
+                                      </span>
+                                      <span className="mt-1 text-[10px] font-medium uppercase tracking-widest opacity-70">
+                                        {timeUnits[i]}
+                                      </span>
+                                      {i === 3 && (
+                                        <span className="absolute top-1 right-1 h-1 w-1 rounded-full bg-current animate-pulse" />
+                                      )}
+                                    </div>
+                                  ))}
+                                </div>
+
+                                {/* 发光进度条 */}
+                                <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+                                  <div
+                                    className={`h-full rounded-full bg-gradient-to-r ${barGradient} shadow-[0_0_10px_currentColor] transition-all duration-1000`}
+                                    style={{ width: `${validity.progress}%` }}
+                                  />
+                                </div>
+                              </>
+                            )}
                           </div>
                         )}
 
                         {/* 访问入口 */}
                         <div className="mt-auto pt-1 flex items-center gap-1 text-xs font-medium text-muted-foreground/70 group-hover:text-foreground transition-colors">
-                          <ShieldCheck size={13} />
                           <span>{t("common.visit")}</span>
                           <ArrowUpRight
                             size={14}
