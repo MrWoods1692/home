@@ -124,8 +124,8 @@ export default function DomainsPage() {
 
           return (
             <section key={group.id} className="space-y-6">
-              {/* 分组标题（多个根域时才显示，避免与唯一域名卡片重复） */}
-              {groupCount > 1 && (
+              {/* 分组标题（该组有多个域名时才显示，避免与唯一域名卡片重复） */}
+              {items.length > 1 && (
                 <div className="flex items-center gap-3">
                   <div
                     className={`w-10 h-10 rounded-xl flex items-center justify-center ${color.icon}`}

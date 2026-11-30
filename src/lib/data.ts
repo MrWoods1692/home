@@ -395,30 +395,16 @@ export interface DomainGroup {
 
 export const DOMAIN_GROUPS: DomainGroup[] = [
   { id: "mrcwoods", domain: "mrcwoods.com" },
-  { id: "idoknow", domain: "idoknow.top" },
-  { id: "rcpd", domain: "rcpd.cc" },
-  { id: "other", domain: "other" },
 ];
 
 export const DOMAINS: DomainItem[] = [
-  // mrcwoods.com
+  // mrcwoods.com 及其子域名
   { name: "mrcwoods.com", url: "https://mrcwoods.com", desc: "个人主页本站，展示我的信息与项目。", descKey: "home", group: "mrcwoods", registeredAt: "2025-12-07", expiresAt: "2027-12-07" },
   { name: "blog.mrcwoods.com", url: "https://blog.mrcwoods.com", desc: "开源博客，不写代码也能写 blog。", descKey: "blog", group: "mrcwoods" },
   { name: "memories.mrcwoods.com", url: "https://memories.mrcwoods.com", desc: "校园回忆图片分享平台。", descKey: "memories", group: "mrcwoods" },
   { name: "news.mrcwoods.com", url: "https://news.mrcwoods.com/", desc: "NewsNook 新闻聚合与阅读平台。", descKey: "news", group: "mrcwoods" },
   { name: "258.mrcwoods.com", url: "https://258.mrcwoods.com/", desc: "258 班级纪念网站。", descKey: "class258", group: "mrcwoods" },
   { name: "csl.mrcwoods.com", url: "https://csl.mrcwoods.com", desc: "CSL 开源 Minecraft 启动器官网。", descKey: "csl", group: "mrcwoods" },
-  // idoknow.top
-  { name: "campux.idoknow.top", url: "https://campux.idoknow.top/", desc: "Campux 智能校园墙系统。", descKey: "campux", group: "idoknow" },
-  { name: "xmt.idoknow.top", url: "https://xmt.idoknow.top", desc: "桂林中学新媒体公开站点。", descKey: "xmt", group: "idoknow" },
-  { name: "p.idoknow.top", url: "https://p.idoknow.top", desc: "gzspay 校园收付款网页应用。", descKey: "gzspay", group: "idoknow" },
-  // rcpd.cc
-  { name: "glol.rcpd.cc", url: "https://glol.rcpd.cc", desc: "网上桂林：真实地理布局的 3D 城市漫游。", descKey: "guilinol", group: "rcpd" },
-  // 其他服务域名
-  { name: "mosoo.ai", url: "https://mosoo.ai", desc: "Mosoo 开源 Agent 运行时官网。", descKey: "mosoo", group: "other" },
-  { name: "langbot.app", url: "https://langbot.app", desc: "LangBot 聊天机器人框架官网。", descKey: "langbot", group: "other" },
-  { name: "space.langbot.app", url: "https://space.langbot.app/market", desc: "LangBot 插件市场。", descKey: "langbotPlugins", group: "other" },
-  { name: "free-one-api.rockchin.top", url: "https://free-one-api.rockchin.top", desc: "Free-one-api 多模型接口聚合平台。", descKey: "freeOneApi", group: "other" },
 ];
 
 // 基准：2026-04-30 对应学习时长 6年7月29天
