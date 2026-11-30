@@ -147,6 +147,10 @@ const translations: Record<Language, Translation> = {
       count: '个域名',
       groups: '个根域',
       otherGroup: '其他域名',
+      registered: '注册时间',
+      expires: '到期时间',
+      countdown: '距到期还有',
+      expired: '已过期',
       desc: {
         home: '个人主页本站，展示我的信息与项目。',
         blog: '开源博客，不写代码也能写 blog。',
@@ -413,6 +417,10 @@ const translations: Record<Language, Translation> = {
       count: 'domains',
       groups: 'root domains',
       otherGroup: 'Other Domains',
+      registered: 'Registered',
+      expires: 'Expires',
+      countdown: 'Expires in',
+      expired: 'Expired',
       desc: {
         home: 'This personal homepage, showcasing my info and projects.',
         blog: 'Open-source blog — write without writing code.',
