@@ -4,6 +4,7 @@ import SkillsPage from './pages/SkillsPage';
 import ProjectsPage from './pages/ProjectsPage';
 import BlogPage from './pages/BlogPage';
 import ContactPage from './pages/ContactPage';
+import DomainsPage from './pages/DomainsPage';
 import type { ReactNode } from 'react';
 
 export interface RouteConfig {
@@ -21,4 +22,5 @@ export const routes: RouteConfig[] = [
   { name: 'Projects', path: '/projects', element: <ProjectsPage />, public: true },
   { name: 'Blog', path: '/blog', element: <BlogPage />, public: true },
   { name: 'Contact', path: '/contact', element: <ContactPage />, public: true },
+  { name: 'Domains', path: '/domains', element: <DomainsPage />, public: true },
 ];

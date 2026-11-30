@@ -14,6 +14,7 @@ const translations: Record<Language, Translation> = {
       skills: '技能',
       projects: '项目',
       blog: '博客',
+      domains: '旗下域名',
       contact: '联系我',
     },
     home: {
@@ -140,6 +141,29 @@ const translations: Record<Language, Translation> = {
       title: '博客 & 社交',
       subtitle: '在各大社区留下足迹，欢迎来和我交流'
     },
+    domains: {
+      title: '旗下域名',
+      subtitle: '我持有与运营的站点域名，点击卡片即可访问',
+      count: '个域名',
+      groups: '个根域',
+      otherGroup: '其他域名',
+      desc: {
+        home: '个人主页本站，展示我的信息与项目。',
+        blog: '开源博客，不写代码也能写 blog。',
+        memories: '校园回忆图片分享平台。',
+        news: 'NewsNook 新闻聚合与阅读平台。',
+        class258: '258 班级纪念网站。',
+        csl: 'CSL 开源 Minecraft 启动器官网。',
+        campux: 'Campux 智能校园墙系统。',
+        xmt: '桂林中学新媒体公开站点。',
+        gzspay: 'gzspay 校园收付款网页应用。',
+        guilinol: '网上桂林：真实地理布局的 3D 城市漫游。',
+        mosoo: 'Mosoo 开源 Agent 运行时官网。',
+        langbot: 'LangBot 聊天机器人框架官网。',
+        langbotPlugins: 'LangBot 插件市场。',
+        freeOneApi: 'Free-one-api 多模型接口聚合平台。'
+      }
+    },
     notfound: {
       title: '页面未找到',
       error: '错误',
@@ -250,6 +274,7 @@ const translations: Record<Language, Translation> = {
       skills: 'Skills',
       projects: 'Projects',
       blog: 'Blog',
+      domains: 'Domains',
       contact: 'Contact',
     },
     home: {
@@ -381,6 +406,29 @@ const translations: Record<Language, Translation> = {
     blog: {
       title: 'Blog & Social',
       subtitle: 'Leaving footprints across communities, welcome to connect with me'
+    },
+    domains: {
+      title: 'My Domains',
+      subtitle: 'Sites and domains I own and operate — click a card to visit',
+      count: 'domains',
+      groups: 'root domains',
+      otherGroup: 'Other Domains',
+      desc: {
+        home: 'This personal homepage, showcasing my info and projects.',
+        blog: 'Open-source blog — write without writing code.',
+        memories: 'Campus memory photo-sharing platform.',
+        news: 'NewsNook news aggregation and reading platform.',
+        class258: 'Class 258 memorial website.',
+        csl: 'CSL open-source Minecraft launcher site.',
+        campux: 'Campux smart campus wall system.',
+        xmt: 'Guilin Middle School new media public site.',
+        gzspay: 'gzspay campus payment web app.',
+        guilinol: 'Guilin Online: 3D city walk with real-world geography.',
+        mosoo: 'Mosoo open-source agent runtime site.',
+        langbot: 'LangBot chat bot framework site.',
+        langbotPlugins: 'LangBot plugin marketplace.',
+        freeOneApi: 'Free-one-api multi-model API aggregation platform.'
+      }
     },
     notfound: {
       title: 'Page Not Found',

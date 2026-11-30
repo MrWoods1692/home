@@ -25,6 +25,7 @@ const navItems = [
   { path: "/skills", labelKey: "nav.skills" },
   { path: "/projects", labelKey: "nav.projects" },
   { path: "/blog", labelKey: "nav.blog" },
+  { path: "/domains", labelKey: "nav.domains" },
   { path: "/contact", labelKey: "nav.contact" },
 ];
 
