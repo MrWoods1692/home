@@ -30,23 +30,41 @@ const groupColors = [
   },
 ];
 
-interface Countdown {
+interface Validity {
   days: number;
   hours: number;
   minutes: number;
   seconds: number;
+  progress: number; // 有效期已过去的百分比 0-100
   expired: boolean;
 }
 
-function getCountdown(expiresAt: string, now: number): Countdown {
-  const diff = new Date(expiresAt).getTime() - now;
-  if (diff <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0, expired: true };
+function getValidity(
+  registeredAt: string | undefined,
+  expiresAt: string,
+  now: number,
+): Validity {
+  const exp = new Date(expiresAt).getTime();
+  const diff = exp - now;
+  const expired = diff <= 0;
+
+  // 有效期进度：注册 → 到期 已过去的比例
+  let progress = 100;
+  if (registeredAt) {
+    const reg = new Date(registeredAt).getTime();
+    const total = exp - reg;
+    if (total > 0) {
+      progress = Math.max(0, Math.min(100, ((now - reg) / total) * 100));
+    }
+  }
+
   return {
-    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-    minutes: Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)),
-    seconds: Math.floor((diff % (1000 * 60)) / 1000),
-    expired: false,
+    days: expired ? 0 : Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: expired ? 0 : Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+    minutes: expired ? 0 : Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)),
+    seconds: expired ? 0 : Math.floor((diff % (1000 * 60)) / 1000),
+    progress,
+    expired,
   };
 }
 
@@ -134,9 +152,16 @@ export default function DomainsPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {items.map((domain) => {
                   const hasDates = domain.registeredAt || domain.expiresAt;
-                  const countdown = domain.expiresAt
-                    ? getCountdown(domain.expiresAt, now)
+                  const validity = domain.expiresAt
+                    ? getValidity(domain.registeredAt, domain.expiresAt, now)
                     : null;
+                  const remaining = validity ? 100 - validity.progress : 0;
+                  const barColor =
+                    remaining > 40
+                      ? "bg-emerald-500"
+                      : remaining > 15
+                        ? "bg-amber-500"
+                        : "bg-red-500";
                   return (
                     <a
                       key={domain.url}
@@ -181,29 +206,33 @@ export default function DomainsPage() {
                         </div>
                       )}
 
-                      {/* 到期倒计时 */}
-                      {countdown && (
-                        <div
-                          className={`mt-1 ml-5 inline-flex flex-wrap items-center gap-1.5 self-start rounded-lg px-2.5 py-1.5 text-xs font-medium ${
-                            countdown.expired
-                              ? "bg-red-500/10 text-red-600 dark:text-red-400"
-                              : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                          }`}
-                        >
-                          <Timer size={13} className="shrink-0" />
-                          {countdown.expired ? (
-                            <span>{t("domains.expired")}</span>
-                          ) : (
-                            <>
-                              <span>{t("domains.countdown")}</span>
-                              <span className="font-mono font-semibold">
-                                {countdown.days}{t("common.time.day")}{" "}
-                                {String(countdown.hours).padStart(2, "0")}{t("common.time.hour")}{" "}
-                                {String(countdown.minutes).padStart(2, "0")}{t("common.time.minute")}{" "}
-                                {String(countdown.seconds).padStart(2, "0")}{t("common.time.second")}
+                      {/* 有效期进度条（注册 → 到期） */}
+                      {validity && (
+                        <div className="mt-1 ml-5 space-y-1.5">
+                          <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+                            <div
+                              className={`h-full rounded-full transition-all duration-1000 ${barColor}`}
+                              style={{ width: `${validity.progress}%` }}
+                            />
+                          </div>
+                          <div className="flex items-center justify-between gap-2 text-xs">
+                            <span className="flex items-center gap-1 text-muted-foreground">
+                              <Timer size={12} className="shrink-0" />
+                              {t("domains.countdown")}
+                            </span>
+                            {validity.expired ? (
+                              <span className="font-medium text-red-600 dark:text-red-400">
+                                {t("domains.expired")}
                               </span>
-                            </>
-                          )}
+                            ) : (
+                              <span className="font-mono font-semibold tabular-nums">
+                                {validity.days}{t("common.time.day")}{" "}
+                                {String(validity.hours).padStart(2, "0")}{t("common.time.hour")}{" "}
+                                {String(validity.minutes).padStart(2, "0")}{t("common.time.minute")}{" "}
+                                {String(validity.seconds).padStart(2, "0")}{t("common.time.second")}
+                              </span>
+                            )}
+                          </div>
                         </div>
                       )}
                     </a>
